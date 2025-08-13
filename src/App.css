@@ -1,0 +1,37 @@
+@import "tailwindcss";
+/* 
+.pagination {
+  margin-bottom: 5px;
+}
+.pagination-no {
+  border: 1px solid red;
+  margin: 2px;
+  padding: 2px;
+  cursor: pointer;
+}
+
+
+.navbar nav ul {
+  display: flex;
+  list-style: none;
+  justify-content: flex-end;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  background-color: #2563eb;
+}
+
+.navbar nav ul li {
+  padding: 0.5rem 1rem;
+}
+
+.button {
+  background-color: white;
+  cursor: pointer;
+  color: #2563eb;
+  border-color: white;
+}
+
+.navbar nav ul li:hover {
+  border-radius: 4px;
+} */

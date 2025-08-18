@@ -6,6 +6,7 @@ import { Navigate } from "react-router-dom";
 import Navbar from "./component/Navbar.jsx";
 import About from "./component/About.jsx";
 import Team from "./component/Team.jsx";
+import Accordion from "./component/Accordion.jsx";
 
 function App() {
   return (
@@ -26,7 +27,8 @@ function AppContent() {
         <Route path="/login" element={<Login />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/about" element={<About />} />
-        <Route path="/team" element={<Team />} />
+        {/* <Route path="/team" element={<Team />} /> */}
+        <Route path="/team" element={<Accordion/>}/>
       </Routes>
     </div>
   );

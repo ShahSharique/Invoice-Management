@@ -6,7 +6,7 @@ export default function Usefake() {
 
   useEffect(() => {
     const generatedData = () => {
-      return Array.from({ length: 1000 }, (_, i) => ({
+      return Array.from({ length: 10000 }, (_, i) => ({
         id: `inv_${i + 1}`,
         ctin: `33ASBP2343M1Z${i < 10 ? "0" + i : i}`,
         ddn: `DDC$${i + 100}`,

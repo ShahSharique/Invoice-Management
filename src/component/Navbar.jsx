@@ -1,18 +1,35 @@
-import React from "react";
-import { Navigate, useNavigate } from "react-router-dom";
-
-
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function Navbar() {
   const navigate = useNavigate();
+  const [isOpen, setIsOpen] = useState(false);
+
   const handleLogout = () => {
     localStorage.removeItem("acesstoken");
     navigate("./login");
   };
+
   return (
     <div className="bg-blue-500 shadow-md">
-      <nav className="max-w-6xl mx-auto px-4 py-0.5">
-        <ul className="flex items-center justify-end gap-4">
+      <nav className="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between">
+        {/* Logo / Brand */}
+        <h1 className="text-white text-lg font-bold">IRIS</h1>
+
+        {/* Hamburger Button (Mobile) */}
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="md:hidden text-white focus:outline-none"
+        >
+          ☰
+        </button>
+
+        {/* Menu */}
+        <ul
+          className={`flex flex-col md:flex-row md:items-center gap-4 md:gap-6 absolute md:static bg-blue-500 w-full md:w-auto left-0 top-12 p-4 md:p-0 transition-all duration-300 ${
+            isOpen ? "block" : "hidden md:flex"
+          }`}
+        >
           <li>
             <button
               onClick={() => navigate("./about")}
@@ -40,7 +57,7 @@ export default function Navbar() {
           <li>
             <button
               onClick={handleLogout}
-              className="bg-red-500 hover:bg-red-600 text-white px-3 py-0.5 rounded font-normal transition duration-200"
+              className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded font-normal transition duration-200"
             >
               Logout
             </button>

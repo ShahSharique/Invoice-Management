@@ -1,55 +1,54 @@
 import React, { useState } from "react";
 import { IoIosArrowDown, IoIosArrowUp } from "react-icons/io";
 
-const Team = ({ items }) => {
-  const [openIndex, setOpenIndex] = useState(null);
-
-  function toggle(index) {
-    setOpenIndex(openIndex === index ? null : index);
-  }
+const MemberItem = ({ member }) => {
+  const [open, setOpen] = useState(false);
+  const hasMembers = member.members && member.members.length > 0;
 
   return (
-    <div className="max-w-lg mx-auto ">
-      <h2 className="text-3xl text-center py-4 font-bold text-gray-800">
+    <div className="text-left">
+      {/* Parent button */}
+      <button
+        onClick={() => setOpen(!open)}
+        className="w-full flex justify-between items-center bg-blue-100 hover:bg-blue-200 py-3 px-4 sm:py-4 sm:px-6 font-semibold text-gray-700 transition text-sm sm:text-base"
+      >
+        <span>
+          {member.name}{" "}
+          <span className="font-normal text-gray-600">- {member.role}</span>
+        </span>
+        {hasMembers &&
+          (open ? (
+            <IoIosArrowUp className="text-lg sm:text-xl" />
+          ) : (
+            <IoIosArrowDown className="text-lg sm:text-xl" />
+          ))}
+      </button>
+
+      {/* Sub members */}
+      {open && hasMembers && (
+        <div className="bg-gray-50 px-4 sm:px-6 py-2 sm:py-3 text-xs sm:text-sm text-gray-700 animate-fadeIn">
+          {member.members.map((sub, idx) => (
+            <div key={idx} className="py-2 border-b last:border-none">
+              {/* Recursive call */}
+              <MemberItem member={sub} />
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+const Team = ({ items }) => {
+  return (
+    <div className="max-w-full sm:max-w-lg md:max-w-2xl lg:max-w-3xl mx-auto px-3 sm:px-6">
+      <h2 className="text-2xl sm:text-3xl md:text-4xl text-center py-4 font-bold text-gray-800">
         Team
       </h2>
       <div className="rounded-lg shadow-md divide-y divide-gray-200 border border-gray-300 bg-white">
-        {items?.map((member, index) => {
-          return (
-            <div key={index} className="text-left">
-              {/* Parent button */}
-              <button
-                className="w-full flex justify-between items-center bg-blue-100 hover:bg-blue-200 py-3 px-4 font-semibold text-gray-700 transition"
-                onClick={() => toggle(index)}
-              >
-                <span>
-                  {member.name} -{" "}
-                  <span className="font-normal">{member.role}</span>
-                </span>
-                {openIndex === index ? (
-                  <IoIosArrowUp className="text-xl" />
-                ) : (
-                  <IoIosArrowDown className="text-xl" />
-                )}
-              </button>
-
-              {/* Sub members */}
-              {openIndex === index && (
-                <div className="bg-gray-50 px-6 py-3 text-sm text-gray-700 animate-fadeIn">
-                  {member.members?.map((submember, subindex) => (
-                    <div
-                      key={subindex}
-                      className="py-2 border-b last:border-none flex justify-between"
-                    >
-                      <span className="font-medium">{submember.name}</span>
-                      <span className="text-gray-500">{submember.role}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          );
-        })}
+        {items?.map((member, index) => (
+          <MemberItem key={index} member={member} />
+        ))}
       </div>
     </div>
   );

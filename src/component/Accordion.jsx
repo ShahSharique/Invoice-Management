@@ -9,6 +9,11 @@ export default function Accordion(){
         members: [
           { name: "Raj", role: "Frontend Dev" },
           { name: "Rakesh", role: "Backend Dev" },
+          {
+            name: "Amit",
+            role: "QA",
+            members:[{name: "Sneha", role: "Intern"}],
+          }
         ],
       },
 
